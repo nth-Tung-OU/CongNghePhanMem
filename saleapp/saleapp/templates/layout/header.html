@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">E-commerce</a>
+        <ul class="navbar-nav me-auto">
+            {%for c in categories%}
+            <li class="nav-item">
+                <a class="nav-link " href="/?category_id={{c.id}}">{{c.name}}</a>
+            </li>
+            {%endfor%}
+            {% if current_user.is_authenticated%}
+            <li>
+                <a class="nav-link text-success" href="/">
+                    <img src="{{current_user.avatar}}" width="30" class="rounded-circle" alt="{{current_user.name}}"/>
+                    Chào <span class="text-info">{{current_user.name}}</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-success" href="/logout">Đăng xuất</a>
+            </li>
+            {% else %}
+            <li class="nav-item">
+                <a class="nav-link text-success" href="/login">Đăng nhập</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-danger" href="/register">Đăng ký</a>
+            </li>
+            {%endif%}
+            <li class="nav-item">
+                <a class="nav-link text-secondary" href="/cart">&#128722; Giỏ hàng <span class="badge bg-danger cart-counter">{{cart.total_quantity}}</span></a>
+            </li>
+        </ul>
+        <form class="d-flex" action="/">
+            <input class="form-control me-2" type="text" name="keyword" placeholder="Nhập từ khóa">
+            <button class="btn btn-primary" type="submit">Tìm</button>
+        </form>
+    </div>
+</nav>

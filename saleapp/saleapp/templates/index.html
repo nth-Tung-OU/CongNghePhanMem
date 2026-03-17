@@ -1,0 +1,23 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+    {% if products %}
+    <div class="row">
+        {% for p in products %}
+        <div class="col-md-3 col-sm-12" style="padding:0.7rem">
+            <div class="card">
+                <img class="card-img-top" src="{{ p.image }}" alt="{{ p.name }}" style="height: 400px; object-fit: contain;">
+                <div class="card-body">
+                    <h4 class="card-title">{{ p.name }}</h4>
+                    <p class="card-text">{{ "{:,.0f}".format(p.price) }} VNĐ</p>
+                    <a href="/products/{{p.id}}" class="btn btn-primary">Xem chi tiết</a>
+                    <a href="javascript:;" onclick="addToCart({{p.id}}, '{{p.name}}', {{p.price}})" class="btn btn-danger">Đặt hàng</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-danger">Không có sản phẩm nào</p>
+    {% endif %}
+{%endblock%}
